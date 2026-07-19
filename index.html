@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomás Martins — Projects</title>
+<meta name="description" content="Portfolio of Tomás Martins — a collection of projects.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:            #0a0e12;
+    --bg-raised:     #10161c;
+    --bg-card:       #12181f;
+    --line:          #232b32;
+    --line-soft:     #1a2128;
+    --text:          #e7edf1;
+    --text-dim:      #93a1ab;
+    --text-faint:    #5b6873;
+    --signal:        #4fd6c4;
+    --signal-dim:    #2a5a54;
+    --amber:         #e8a24d;
+    --radius:        4px;
+    --maxw:          1140px;
+    --font-display:  'Space Grotesk', sans-serif;
+    --font-body:      'Inter', sans-serif;
+    --font-mono:      'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:var(--font-body); line-height:1.6; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--signal-dim); color:var(--text); }
+
+  body::before{
+    content:""; position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity:0.3; pointer-events:none; z-index:0;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 40%, transparent 85%);
+    transition: mask-position .3s ease;
+  }
+
+  /* ambient cursor glow, follows pointer */
+  #glow{
+    position:fixed; width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle, rgba(79,214,196,0.10), transparent 70%);
+    pointer-events:none; z-index:0; left:0; top:0;
+    transform:translate(-50%,-50%);
+    transition:opacity .3s ease;
+    will-change:transform;
+  }
+
+  /* scroll progress */
+  #progress{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:linear-gradient(90deg, var(--signal), var(--amber));
+    z-index:100; box-shadow:0 0 8px rgba(79,214,196,0.6);
+  }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+
+  /* ============ NAV ============ */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(10,14,18,0.7);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ max-width:var(--maxw); margin:0 auto; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-id{ font-family:var(--font-mono); font-size:13px; color:var(--signal); display:flex; align-items:center; gap:8px; }
+  .nav-id .dot{ width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px 1px var(--signal); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:0.35} }
+  .nav-links{ display:flex; gap:28px; font-family:var(--font-mono); font-size:13px; color:var(--text-dim); }
+  .nav-links a{ position:relative; padding-bottom:3px; transition:color .15s ease; }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--signal); transition:width .25s ease;
+  }
+  .nav-links a:hover{ color:var(--signal); }
+  .nav-links a:hover::after{ width:100%; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--signal); outline-offset:3px; }
+
+  @media (max-width:720px){ .nav-links{ display:none; } }
+
+  main{ position:relative; }
+
+  /* ============ HERO ============ */
+  .hero{ padding:88px 0 48px; position:relative; }
+  h1.hero-name{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(2.2rem, 5.5vw, 3.8rem);
+    letter-spacing:-0.02em; line-height:1.05;
+    opacity:0; animation: fadeUp .7s ease forwards .08s;
+  }
+  .hero-name .accent{ color:var(--signal); }
+  .hero-role{
+    font-family:var(--font-body); font-weight:400;
+    font-size:clamp(1rem, 1.6vw, 1.15rem);
+    color:var(--text-dim); margin-top:14px; max-width:560px;
+    opacity:0; animation: fadeUp .7s ease forwards .2s;
+  }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+
+  /* contact row, sits directly under the name/role — not a section */
+  .hero-contact{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;
+    opacity:0; animation: fadeUp .7s ease forwards .46s;
+  }
+  .contact-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:12.5px; color:var(--text-dim);
+    background:var(--bg-card); border:1px solid var(--line);
+    padding:8px 14px; border-radius:99px;
+    transition: color .18s ease, border-color .18s ease, transform .18s ease, background .18s ease;
+  }
+  .contact-pill svg{ width:14px; height:14px; opacity:0.85; flex-shrink:0; }
+  .contact-pill:hover{
+    color:var(--signal); border-color:var(--signal-dim);
+    background:rgba(79,214,196,0.06); transform:translateY(-2px);
+  }
+
+  /* quick stats row */
+  .hero-stats{
+    display:flex; gap:36px; margin-top:40px; flex-wrap:wrap;
+    opacity:0; animation: fadeUp .7s ease forwards .58s;
+  }
+  .stat{ }
+  .stat-num{ font-family:var(--font-display); font-size:1.7rem; font-weight:700; color:var(--signal); }
+  .stat-label{ font-family:var(--font-mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em; }
+
+  /* ============ ABOUT STRIP (concise, editable) ============ */
+  #about{ padding:36px 0; border-top:1px solid var(--line-soft); }
+  .about-strip{
+    display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start;
+    justify-content:space-between;
+  }
+  .about-bio{
+    max-width:480px; color:var(--text-dim); font-size:0.98rem;
+  }
+  .about-bio strong{ color:var(--text); font-weight:600; }
+  .about-tags{ display:flex; flex-wrap:wrap; gap:8px; max-width:420px; align-content:flex-start; }
+  .about-tags span{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--signal);
+    background:rgba(79,214,196,0.08); border:1px solid var(--signal-dim);
+    padding:5px 10px; border-radius:99px;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .about-tags span:hover{ transform:translateY(-2px); background:rgba(79,214,196,0.16); }
+
+  /* ============ SECTION SCAFFOLDING ============ */
+  section{ padding:56px 0; border-top:1px solid var(--line-soft); }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:8px; flex-wrap:wrap; }
+  .section-head-left{ display:flex; align-items:baseline; gap:16px; }
+  .section-tag{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); }
+  h2.section-title{ font-family:var(--font-display); font-size:1.7rem; font-weight:600; letter-spacing:-0.01em; }
+  .section-sub{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); max-width:320px; text-align:right; }
+  @media (max-width:720px){ .section-sub{ text-align:left; } }
+
+  /* ============================================================
+     PROJECTS — the centerpiece.
+     Each .project is a full write-up block: title, meta, media
+     placeholder, description, stack tags, links. Duplicate the
+     whole <article class="project"> to add a new one.
+     ============================================================ */
+  .projects-list{ margin-top:32px; display:flex; flex-direction:column; gap:20px; }
+
+  .project{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    padding:0; overflow:hidden; position:relative;
+    transform-style:preserve-3d;
+    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    opacity:0; transform:translateY(18px);
+  }
+  .project.in{ opacity:1; transform:translateY(0); }
+  .project:hover{ border-color:var(--signal-dim); box-shadow:0 18px 40px -20px rgba(0,0,0,0.6); }
+  .project::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--signal), transparent);
+    opacity:0; transition:opacity .3s ease;
+  }
+  .project:hover::before{ opacity:1; }
+
+  .project-grid{ display:grid; grid-template-columns:1.1fr 1fr; }
+  @media (max-width:860px){ .project-grid{ grid-template-columns:1fr; } }
+
+  .project-media{
+    background:
+      linear-gradient(135deg, rgba(79,214,196,0.06), transparent 60%),
+      repeating-linear-gradient(45deg, var(--bg-raised) 0 2px, transparent 2px 14px);
+    border-right:1px solid var(--line);
+    min-height:220px;
+    display:flex; flex-direction:column;
+    position:relative; overflow:hidden;
+  }
+  .media-main{
+    flex:1; display:flex; align-items:center; justify-content:center;
+    min-height:160px;
+  }
+  .media-main img{ width:100%; height:100%; object-fit:cover; display:block; }
+  @media (max-width:860px){ .project-media{ border-right:none; border-bottom:1px solid var(--line); } }
+  .project-media .media-placeholder{
+    font-family:var(--font-mono); font-size:11px; color:var(--text-faint);
+    text-align:center; padding:20px; letter-spacing:.03em;
+  }
+  .project-media .media-placeholder svg{ width:26px; height:26px; margin-bottom:8px; opacity:.5; }
+
+  /* optional row of extra thumbnails — delete if you only need one image */
+  .media-gallery{
+    display:flex; gap:1px; border-top:1px solid var(--line);
+  }
+  .media-thumb{
+    flex:1; aspect-ratio:4/3;
+    background:repeating-linear-gradient(45deg, var(--bg-raised) 0 2px, transparent 2px 12px);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-faint); overflow:hidden;
+  }
+  .media-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .media-thumb svg{ width:14px; height:14px; opacity:.4; }
+
+  .project-body{ padding:28px 30px; display:flex; flex-direction:column; gap:16px; }
+  .project-index{ font-family:var(--font-mono); font-size:11px; color:var(--text-faint); }
+  .project-title-row{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .project-title{ font-family:var(--font-display); font-size:1.35rem; font-weight:600; }
+  .project-year{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); }
+  .project-tagline{ color:var(--signal); font-size:0.92rem; font-weight:500; }
+
+  .project-meta{
+    display:flex; flex-wrap:wrap; gap:6px 18px;
+    font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint);
+    padding-bottom:12px; border-bottom:1px solid var(--line-soft);
+  }
+  .project-meta span b{ color:var(--text-dim); font-weight:500; }
+
+  .project-block{ display:flex; flex-direction:column; gap:4px; }
+  .block-label{
+    font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint);
+    text-transform:uppercase; letter-spacing:.06em;
+  }
+  .project-desc{ color:var(--text-dim); font-size:0.94rem; }
+
+  .project-highlight{
+    display:flex; gap:10px; align-items:flex-start;
+    border-left:2px solid var(--signal-dim);
+    background:rgba(79,214,196,0.05);
+    padding:10px 14px; border-radius:0 6px 6px 0;
+  }
+  .project-highlight .block-label{ color:var(--signal); }
+  .project-highlight p{ color:var(--text); font-size:0.9rem; }
+
+  .project-tags{ display:flex; flex-wrap:wrap; gap:7px; }
+  .project-tags span{
+    font-family:var(--font-mono); font-size:11px; color:var(--text-dim);
+    background:var(--bg-raised); border:1px solid var(--line);
+    padding:3px 9px; border-radius:var(--radius);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .project-tags span:hover{ border-color:var(--signal-dim); color:var(--signal); }
+  .project-links{ display:flex; gap:10px; flex-wrap:wrap; font-family:var(--font-mono); font-size:12px; margin-top:6px; }
+  .project-links a{
+    display:inline-flex; align-items:center; gap:5px;
+    color:var(--text-dim); border:1px solid var(--line); background:var(--bg-raised);
+    padding:6px 12px; border-radius:99px;
+    transition: color .15s ease, border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .project-links a:hover{ color:var(--signal); border-color:var(--signal-dim); background:rgba(79,214,196,0.08); transform:translateY(-2px); }
+
+  /* placeholder / empty-slot card, styled like a terminal prompt */
+  .project.placeholder{
+    border-style:dashed; padding:36px 30px;
+    display:flex; align-items:center; gap:16px; color:var(--text-faint);
+  }
+  .project.placeholder .plus{
+    width:36px; height:36px; border:1px dashed var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:var(--font-mono); font-size:18px; color:var(--text-faint);
+  }
+  .project.placeholder .ph-text{ font-family:var(--font-mono); font-size:13px; }
+  .project.placeholder .ph-text b{ color:var(--text-dim); }
+
+  /* ============ FOOTER ============ */
+  footer{ border-top:1px solid var(--line-soft); padding:36px 0 52px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-note{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); }
+  .footer-links{ display:flex; gap:20px; font-family:var(--font-mono); font-size:12px; color:var(--text-dim); }
+  .footer-links a{ transition:color .15s ease; }
+  .footer-links a:hover{ color:var(--signal); }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="glow"></div>
+
+<header>
+  <div class="nav">
+    <div class="nav-id"><span class="dot"></span>TFSM // PT-LX</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <h1 class="hero-name">Tomás <span class="accent">Martins</span></h1>
+    <p class="hero-role">A collection of the things I've built — what I set out to solve, and how.</p>
+
+    <!-- Contact row — lives right under the name, not a separate section -->
+    <div class="hero-contact">
+      <a class="contact-pill" href="mailto:tomasmartins77@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+        tomasmartins77@gmail.com
+      </a>
+      <a class="contact-pill" href="https://www.linkedin.com/in/tom%C3%A1s-martins-b9273b209" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12"/><path d="M10 13c0-2 2-4 4.5-4s4.5 2 4.5 4v8h-4v-7c0-1-1-2-2-2s-2 1-2 2v7h-1z"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-pill" href="https://github.com/tomasmartins77" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3 0 6-2 6-5.5.1-1.3-.4-2.6-1.2-3.6.2-1 .2-2.1 0-3.1 0 0-1 0-3 1.2a10.7 10.7 0 0 0-5.6 0C9 2 8 2 8 2c-.2 1-.2 2.1 0 3.1A5 5 0 0 0 7 8.6c0 3.5 3 5.5 6 5.5-.4.4-.7.8-.8 1.3-.2.5-.3 1-.2 1.5V21"/></svg>
+        GitHub
+      </a>
+      <span class="contact-pill" style="cursor:default;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Lisbon, PT
+      </span>
+    </div>
+
+    <!-- Quick stats — edit the numbers as your project count / focus areas grow -->
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-count="3">0</div><div class="stat-label">Projects</div></div>
+      <div class="stat"><div class="stat-num" data-count="2">0</div><div class="stat-label">Focus Areas</div></div>
+      <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">Languages / Tools</div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT — kept short on purpose. Fill in your own one-liner
+       and a handful of tags; this is not meant to be a full bio.
+       ============================================================ -->
+  <section id="about">
+    <div class="section-tag" style="display:block; margin-bottom:18px;">§1</div>
+    <div class="about-strip">
+      <p class="about-bio">
+        <strong>Short bio goes here.</strong> One or two sentences about who you are and what kind of work you do — write this yourself, keep it brief.
+      </p>
+      <div class="about-tags">
+        <span>Edit me</span>
+        <span>Add a tag</span>
+        <span>Skill</span>
+        <span>Tool</span>
+        <span>Software</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS
+       HOW TO ADD A PROJECT:
+       1. Duplicate one <article class="project"> ... </article>
+          block (not the .placeholder one).
+       2. Fill in: title, tagline, year, meta (role/timeline/type),
+          the two write-up blocks, the result callout, tags and links.
+       3. Media: replace the placeholder SVG in .media-main with
+          <img src="cover.jpg" alt="...">. The three .media-thumb
+          boxes below it are optional extra shots/diagrams — replace
+          each with an <img>, or delete the whole .media-gallery div
+          if one image is enough.
+       4. Keep or delete the trailing .placeholder block — it's just
+          a visual "more coming" cue.
+       ============================================================ -->
+  <section id="projects">
+    <div class="section-head">
+      <div class="section-head-left"><span class="section-tag">§2</span><h2 class="section-title">Projects</h2></div>
+      <div class="section-sub">Duplicate a block below to add your own</div>
+    </div>
+
+    <div class="projects-list" id="projectsList">
+
+      <!-- ▽▽▽ COPY FROM HERE FOR A NEW PROJECT ▽▽▽ -->
+      <article class="project">
+        <div class="project-grid">
+          <div class="project-media">
+            <div class="media-main">
+              <!-- Swap for: <img src="cover.jpg" alt="Project name cover"> -->
+              <div class="media-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <div>ADD COVER IMAGE<br>OR DIAGRAM</div>
+              </div>
+            </div>
+            <!-- optional extra shots — delete this div if you only need one image -->
+            <div class="media-gallery">
+              <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-index">MOD.01</div>
+            <div class="project-title-row">
+              <div class="project-title">Project name</div>
+              <div class="project-year">2026</div>
+            </div>
+            <div class="project-tagline">A one-line tagline that sums it up</div>
+
+            <div class="project-meta">
+              <span>Role: <b>edit me</b></span>
+              <span>Timeline: <b>edit me</b></span>
+              <span>Type: <b>edit me</b></span>
+            </div>
+
+            <div class="project-block">
+              <span class="block-label">The problem</span>
+              <p class="project-desc">What were you trying to solve, and why did it matter? A sentence or two of context is enough.</p>
+            </div>
+
+            <div class="project-block">
+              <span class="block-label">What I built</span>
+              <p class="project-desc">Describe your approach and what you actually shipped — the interesting technical decisions, not just the tech list.</p>
+            </div>
+
+            <div class="project-highlight">
+              <div>
+                <span class="block-label">Result</span>
+                <p>The concrete outcome — a number, a comparison, or what changed because of this project.</p>
+              </div>
+            </div>
+
+            <div class="project-tags"><span>Tool</span><span>Language</span><span>Framework</span></div>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">Code &rarr;</a>
+              <a href="#" target="_blank" rel="noopener">Live demo &rarr;</a>
+              <a href="#" target="_blank" rel="noopener">Write-up &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <!-- △△△ COPY TO HERE △△△ -->
+
+      <article class="project placeholder">
+        <div class="plus">+</div>
+        <div class="ph-text">Empty slot — <b>duplicate the block above</b> and fill it in with your next project.</div>
+      </article>
+
+      <article class="project placeholder">
+        <div class="plus">+</div>
+        <div class="ph-text">Empty slot — <b>duplicate the block above</b> and fill it in with your next project.</div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-note">&copy; 2026 Tomás Martins</div>
+  <div class="footer-links">
+    <a href="#top">Back to top</a>
+    <a href="mailto:tomasmartins77@gmail.com">Email</a>
+    <a href="https://github.com/tomasmartins77" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // scroll progress bar
+  (function(){
+    const bar = document.getElementById('progress');
+    function update(){
+      const h = document.documentElement;
+      const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update, { passive:true });
+    update();
+  })();
+
+  // ambient cursor glow
+  (function(){
+    const glow = document.getElementById('glow');
+    let tx=0, ty=0, cx=0, cy=0;
+    window.addEventListener('mousemove', e=>{ tx = e.clientX; ty = e.clientY; });
+    function loop(){
+      cx += (tx-cx)*0.08; cy += (ty-cy)*0.08;
+      glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+  // animated stat counters
+  (function(){
+    const stats = document.querySelectorAll('.stat-num');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10) || 0;
+          let cur = 0;
+          const step = Math.max(1, Math.round(target/24));
+          const tick = ()=>{
+            cur += step;
+            if(cur >= target){ el.textContent = target; return; }
+            el.textContent = cur;
+            requestAnimationFrame(tick);
+          };
+          tick();
+          io.unobserve(el);
+        }
+      });
+    }, { threshold:0.5 });
+    stats.forEach(s=>io.observe(s));
+  })();
+
+  // reveal project cards on scroll, staggered
+  (function(){
+    const cards = document.querySelectorAll('.project');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((entry, i)=>{
+        if(entry.isIntersecting){
+          setTimeout(()=> entry.target.classList.add('in'), i*60);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.12 });
+    cards.forEach(c=>io.observe(c));
+  })();
+
+  // subtle 3D tilt on project cards
+  (function(){
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced) return;
+    const cards = document.querySelectorAll('.project:not(.placeholder)');
+    cards.forEach(card=>{
+      card.addEventListener('mousemove', e=>{
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left)/r.width - 0.5;
+        const y = (e.clientY - r.top)/r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y*2.2).toFixed(2)}deg) rotateY(${(x*2.2).toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = '';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
