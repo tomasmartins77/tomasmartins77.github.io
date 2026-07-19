@@ -142,9 +142,6 @@
     display:flex; gap:36px; margin-top:40px; flex-wrap:wrap;
     opacity:0; animation: fadeUp .7s ease forwards .58s;
   }
-  .stat{ }
-  .stat-num{ font-family:var(--font-display); font-size:1.7rem; font-weight:700; color:var(--signal); }
-  .stat-label{ font-family:var(--font-mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em; }
 
   /* ============ ABOUT STRIP (concise, editable) ============ */
   #about{ padding:36px 0; border-top:1px solid var(--line-soft); }
@@ -338,7 +335,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3 0 6-2 6-5.5.1-1.3-.4-2.6-1.2-3.6.2-1 .2-2.1 0-3.1 0 0-1 0-3 1.2a10.7 10.7 0 0 0-5.6 0C9 2 8 2 8 2c-.2 1-.2 2.1 0 3.1A5 5 0 0 0 7 8.6c0 3.5 3 5.5 6 5.5-.4.4-.7.8-.8 1.3-.2.5-.3 1-.2 1.5V21"/></svg>
         GitHub
       </a>
-      <span class="contact-pill" style="cursor:default;">
+      <span class="contact-pill" display="cursor:default;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         Lisbon, PT
       </span>
@@ -357,7 +354,7 @@
        and a handful of tags; this is not meant to be a full bio.
        ============================================================ -->
   <section id="about">
-    <div class="section-tag" style="display:block; margin-bottom:18px;">§1</div>
+    <div class="section-tag" display="display:block; margin-bottom:18px;">§1</div>
     <div class="about-strip">
       <p class="about-bio">
         <strong>Short bio goes here.</strong> One or two sentences about who you are and what kind of work you do — write this yourself, keep it brief.
@@ -390,23 +387,21 @@
   <section id="projects">
     <div class="section-head">
       <div class="section-head-left"><span class="section-tag">§2</span><h2 class="section-title">Projects</h2></div>
-      <div class="section-sub">Duplicate a block below to add your own</div>
+      <div class="section-sub">Projects I've built along the years</div>
     </div>
 
     <div class="projects-list" id="projectsList">
 
       <!-- ▽▽▽ COPY FROM HERE FOR A NEW PROJECT ▽▽▽ -->
-      <article class="project">
+<!--  <article class="project">
         <div class="project-grid">
           <div class="project-media">
             <div class="media-main">
-              <!-- Swap for: <img src="cover.jpg" alt="Project name cover"> -->
               <div class="media-placeholder">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
                 <div>ADD COVER IMAGE<br>OR DIAGRAM</div>
               </div>
             </div>
-            <!-- optional extra shots — delete this div if you only need one image -->
             <div class="media-gallery">
               <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
               <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
@@ -452,17 +447,113 @@
             </div>
           </div>
         </div>
-      </article>
+      </article> -->
       <!-- △△△ COPY TO HERE △△△ -->
 
-      <article class="project placeholder">
-        <div class="plus">+</div>
-        <div class="ph-text">Empty slot — <b>duplicate the block above</b> and fill it in with your next project.</div>
+      <article class="project">
+        <div class="project-grid">
+          <div class="project-media">
+            <div class="media-main">
+              <div class="media-placeholder">
+                <img src="diagram.png" alt="Project name cover">
+              </div>
+            </div>
+            <div class="media-gallery">
+              <div class="media-thumb"><img src="latent_space.png" alt="Project name cover"></div>
+              <div class="media-thumb"><img src="MVAEC_results.png" alt="Project name cover"></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-index">MOD.01</div>
+            <div class="project-title-row">
+              <div class="project-title">Mitigating Performance Loss Due to Missing Modalities: A
+                                         Multimodal Generative Model Approach to Robust Cancer
+                                         Classification</div>
+              <div class="project-year">2025</div>
+            </div>
+            <div class="project-tagline">A multimodal deep learning model to reduce performance loss due to missing modalities.</div>
+
+            <div class="project-meta">
+              <span>Timeline: <b>February - October</b></span>
+              <span>Type: <b>Thesis</b></span>
+            </div>
+
+            <div class="project-block">
+              <span class="block-label">The problem</span>
+              <p class="project-desc">In Multimodal deep learning, integrating data such as Whole Slide Images (WSI), Copy Number Variation (CNV), and transcriptomic profiles is important for robust cancer classification and prognosis. However, real-world medical datasets are highly inconsistent and suffer from widespread missing data, severely limiting model utility in clinical scenarios.</p>
+            </div>
+
+            <div class="project-block">
+              <span class="block-label">What I built</span>
+              <p class="project-desc">This thesis proposes the Multimodal Beta-Variational AutoEncoder (MVAEC) to address this challenge by generating reliable substitutes for missing modalities from a unified latent space. The MVAEC architecture incorporates Modality Dropout to enforce robustness and utilizes Classification as a Regularizer to ensure generated features are task-specific and discriminative.</p>
+            </div>
+
+            <div class="project-highlight">
+              <div>
+                <span class="block-label">Result</span>
+                <p>Evaluation confirmed the MVAEC successfully mapped cancer types (LUAD, LUSC, ccRCC) into a highly differentiated latent space, demonstrating strong shared representations. When tested on synthetically missing data for cancer classification, the MVAEC reconstructions significantly mitigated performance degradation compared to baseline imputation. Results showed that CNV data were the most informative modality for cancer type classification, while WSI data proved critical for survival prediction. This framework provides a robust solution for maintaining predictive performance despite inconsistent data availability.</p>
+              </div>
+            </div>
+
+            <div class="project-tags"><span>Deep Learning</span><span>Python</span><span>Pytorch</span></div>
+          </div>
+        </div>
       </article>
 
-      <article class="project placeholder">
-        <div class="plus">+</div>
-        <div class="ph-text">Empty slot — <b>duplicate the block above</b> and fill it in with your next project.</div>
+      <article class="project">
+        <div class="project-grid">
+          <div class="project-media">
+            <div class="media-main">
+              <div class="media-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <div>ADD COVER IMAGE<br>OR DIAGRAM</div>
+              </div>
+            </div>
+            <div class="media-gallery">
+              <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+              <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-index">MOD.01</div>
+            <div class="project-title-row">
+              <div class="project-title">Project name</div>
+              <div class="project-year">2026</div>
+            </div>
+            <div class="project-tagline">A one-line tagline that sums it up</div>
+
+            <div class="project-meta">
+              <span>Role: <b>edit me</b></span>
+              <span>Timeline: <b>edit me</b></span>
+              <span>Type: <b>edit me</b></span>
+            </div>
+
+            <div class="project-block">
+              <span class="block-label">The problem</span>
+              <p class="project-desc">What were you trying to solve, and why did it matter? A sentence or two of context is enough.</p>
+            </div>
+
+            <div class="project-block">
+              <span class="block-label">What I built</span>
+              <p class="project-desc">Describe your approach and what you actually shipped — the interesting technical decisions, not just the tech list.</p>
+            </div>
+
+            <div class="project-highlight">
+              <div>
+                <span class="block-label">Result</span>
+                <p>The concrete outcome — a number, a comparison, or what changed because of this project.</p>
+              </div>
+            </div>
+
+            <div class="project-tags"><span>Tool</span><span>Language</span><span>Framework</span></div>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">Code &rarr;</a>
+              <a href="#" target="_blank" rel="noopener">Live demo &rarr;</a>
+              <a href="#" target="_blank" rel="noopener">Write-up &rarr;</a>
+            </div>
+          </div>
+        </div>
       </article>
 
     </div>
